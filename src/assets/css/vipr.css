@@ -1,0 +1,276 @@
+/* VIPR annotation workspace: presentation overrides only.
+   Existing Thresh data structures and annotation logic remain unchanged. */
+.vipr-app {
+  --vipr-bg: #f7f8fc;
+  --vipr-card: #fff;
+  --vipr-surface: #f8f9fc;
+  --vipr-ink: #202739;
+  --vipr-muted: #667085;
+  --vipr-border: #e1e5ed;
+  --vipr-accent: #5054a9;
+  --vipr-accent-soft: #edeefd;
+  background: var(--vipr-bg);
+  color: var(--vipr-ink);
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.vipr-app.vipr-dark {
+  --vipr-bg: #151923;
+  --vipr-card: #222837;
+  --vipr-surface: #1c2230;
+  --vipr-ink: #f0f2f8;
+  --vipr-muted: #b7becd;
+  --vipr-border: #3a4354;
+  --vipr-accent: #a6abff;
+  --vipr-accent-soft: #333961;
+}
+.vipr-app *, .vipr-app *::before, .vipr-app *::after { box-sizing: border-box; }
+.vipr-topbar { height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 max(24px, calc((100vw - 1480px)/2)); background: var(--vipr-card); border-bottom: 1px solid var(--vipr-border); }
+.vipr-brand { display: flex; align-items: center; gap: 13px; font-size: 22px; font-weight: 800; letter-spacing: -.055em; }
+.vipr-brand small { display: block; color: var(--vipr-muted); font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; margin-top: -2px; }
+.vipr-brand-symbol { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--vipr-accent); color: #fff; font-size: 29px; }
+.vipr-header-actions { display: flex; gap: 10px; align-items: center; }
+.vipr-app button { cursor: pointer; }
+.vipr-icon-btn, .vipr-settings-btn { background: var(--vipr-card); color: var(--vipr-ink); border: 1px solid var(--vipr-border); border-radius: 10px; padding: 11px 14px; font-size: 14px; }
+.vipr-icon-btn { min-width: 42px; }
+.vipr-settings-btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.vipr-app button:focus-visible, .vipr-app select:focus-visible { outline: 3px solid var(--vipr-accent); outline-offset: 3px; }
+.vipr-intro { padding: 35px 24px 24px; max-width: 1480px; margin: auto; }
+.vipr-eyebrow { color: var(--vipr-accent); font-size: 11px; letter-spacing: .16em; font-weight: 800; }
+.vipr-intro h1 { font-size: clamp(24px, 2.3vw, 34px); letter-spacing: -.035em; line-height: 1.2; margin: 7px 0 9px; color: var(--vipr-ink); }
+.vipr-intro p { color: var(--vipr-muted); font-size: 14px; line-height: 1.6; margin: 0; }
+.vipr-main { max-width: 1480px; margin: 0 auto; padding: 0 24px 48px; }
+.vipr-preview { background: var(--vipr-card); border-radius: 18px; border: 1px solid var(--vipr-border); box-shadow: 0 12px 35px rgba(25,32,65,.035); padding: 23px; }
+.vipr-preview > .container, .vipr-preview > div > .container { width: 100% !important; max-width: none !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; }
+.vipr-preview .card-body { padding: 0 !important; }
+.vipr-preview .card-body > main { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, .9fr); gap: 22px; align-items: start; max-height: unset; }
+.vipr-preview .selection-adjacent, .vipr-preview .annotation-adjacent { max-height: none; overflow: visible; padding: 0; min-width: 0; }
+.vipr-preview .selection-area { line-height: 1.85; font-size: 16px; }
+.vipr-app .vipr-hitbox { min-width: 0; }
+.vipr-app .vipr-hitbox .hit-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--vipr-border);
+}
+.vipr-hit-controls, .vipr-hit-tools, .vipr-hit-actions, .vipr-app .hit-selector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vipr-hit-controls, .vipr-hit-tools { justify-content: space-between; }
+.vipr-hit-tools { margin-bottom: 12px; }
+.vipr-hit-actions { margin-inline-start: auto; }
+.vipr-app .hit-selector { margin: 0; width: auto; font-size: 14px; white-space: nowrap; font-weight: 650; }
+.vipr-app .vipr-hit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--vipr-border);
+  border-radius: 8px;
+  background: var(--vipr-card);
+  color: var(--vipr-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.vipr-app .vipr-hit-icon { width: 36px; padding: 0; }
+.vipr-app .vipr-hit-button:hover:not(:disabled), .vipr-app .vipr-hit-button[aria-pressed="true"] {
+  background: var(--vipr-accent-soft);
+  color: var(--vipr-accent);
+  border-color: var(--vipr-accent);
+}
+.vipr-app .vipr-hit-button:disabled { opacity: .45; cursor: default; }
+.vipr-app .vipr-hitbox .hit-browser {
+  width: 100%;
+  max-width: none;
+  max-height: 38px;
+  overflow: auto;
+  margin: 0;
+  background: var(--vipr-surface);
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+.vipr-app .hit-browser-inner { text-align: start; white-space: nowrap; }
+.vipr-app .vipr-hit-content .context-container:empty { margin: 0; }
+.vipr-app .vipr-hit-content .grid-child { background: var(--vipr-surface); border: 1px solid var(--vipr-border); border-radius: 13px; padding: 20px; min-width: 0; }
+.vipr-preview .grid-child p:first-child { font-size: 13px !important; font-weight: 750; margin-top: 0 !important; margin-bottom: 12px !important; }
+.vipr-preview .grid-child .f5 { font-size: 13px !important; color: var(--vipr-muted); text-transform: uppercase; letter-spacing: .09em; }
+.vipr-preview .grid-child #source-sentence, .vipr-preview .grid-child #target-sentence { font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
+/* The original "text-side-by-side" flag is still supported, but both columns
+   receive consistent widths and spacing when shown together. */
+.vipr-preview #hit .adjacent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-height: none; }
+.vipr-preview .vipr-annotation-panel { background: var(--vipr-surface); border: 1px solid var(--vipr-border); border-radius: 13px; padding: 20px; min-width: 0; }
+.vipr-preview .vipr-annotation-panel > .cf { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin: 0 0 14px !important; }
+.vipr-preview .vipr-annotation-panel > .cf > .fl { float: none; width: auto; }
+.vipr-preview .vipr-annotation-panel > .cf > .fl > p { margin: 0; font-size: 13px !important; font-weight: 750; }
+.vipr-preview .vipr-annotation-panel > .cf > .fl:last-child { float: none; width: auto; }
+.vipr-preview .vipr-annotation-panel .add_button { display: inline-flex; align-items: center; border: 1px solid var(--vipr-border); border-radius: 9px; padding: 9px 12px; font-size: 12px; background: var(--vipr-card); color: var(--vipr-ink); margin: 0; }
+.vipr-preview .vipr-annotation-panel .add_button span { font-size: 12px !important; }
+.vipr-app .quality-selection {
+  background: var(--vipr-card);
+  border: 1px solid var(--vipr-border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 0 14px;
+  color: var(--vipr-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vipr-app .quality-selection .row { overflow: visible; }
+.vipr-app .annotation-label { color: var(--vipr-ink); letter-spacing: .06em; font-size: 13px !important; }
+.vipr-edit-summary {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 12px;
+  border: 1px solid var(--vipr-border);
+  border-radius: 9px;
+  background: var(--vipr-surface);
+  overflow-wrap: anywhere;
+}
+.vipr-edit-kind { margin: 0; color: var(--vipr-accent); font-weight: 700; }
+.vipr-edit-excerpt { min-width: 0; }
+.vipr-excerpt-label { display: block; color: var(--vipr-muted); font-size: 12px; font-weight: 650; }
+.vipr-app :is(.vipr-edit-summary, .vipr-edit-entry) :is(.edit-text, .edit-type) { color: var(--vipr-ink); font-size: inherit; }
+.vipr-app .vipr-edit-summary .edit-text { padding: 0; border: 0; }
+.vipr-app .vipr-edit-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.vipr-app .vipr-edit-entry + .vipr-edit-entry { border-top: 1px solid var(--vipr-border); }
+.vipr-app .vipr-edit-entry::before, .vipr-app .vipr-edit-entry::after { content: none; }
+.vipr-app .vipr-edit-entry .edit { width: auto; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.vipr-app .vipr-edit-entry .edit-type { font-weight: 650; }
+.vipr-app .vipr-edit-entry .edit-text {
+  border: 0;
+  border-radius: 4px;
+  background: var(--vipr-accent-soft);
+  padding: 1px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.vipr-edit-status, .vipr-edit-result { display: block; margin-top: 4px; font-size: 13px; color: var(--vipr-muted); }
+.vipr-app .vipr-edit-result > span { color: var(--vipr-muted); border: 0; padding: 0; margin-inline-end: 6px; }
+.vipr-app .vipr-edit-entry .operation { display: flex; gap: 2px; width: auto; margin: 0; padding: 0; }
+.vipr-app .vipr-edit-entry .operation > i { padding: 6px; margin: 0; font-size: 14px; }
+.vipr-question + .vipr-question, .vipr-question .child-question { margin-top: 12px; }
+.vipr-question-label { display: block; margin: 0 0 8px; font-weight: 650; }
+.vipr-question-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: 8px;
+}
+.vipr-edit-categories { margin-bottom: 14px; }
+.vipr-app .vipr-edit-categories .vipr-choice label { flex-direction: row; gap: 6px; }
+.vipr-app .vipr-edit-categories .vipr-choice i { color: var(--vipr-accent); }
+.vipr-choice { position: relative; }
+.vipr-app .vipr-choice input[type="radio"] { left: 0; width: 1px; height: 1px; clip-path: inset(50%); visibility: visible; }
+.vipr-app .vipr-choice input + label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--vipr-border);
+  border-radius: 8px;
+  background: var(--vipr-card);
+  color: var(--vipr-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  transition: none;
+}
+.vipr-app .vipr-choice input + label:hover { border-color: var(--vipr-accent); box-shadow: none; }
+.vipr-app .vipr-choice input:checked + label {
+  border: 1px solid var(--vipr-accent);
+  box-shadow: inset 0 0 0 1px var(--vipr-accent);
+  background: var(--vipr-accent-soft);
+}
+.vipr-app .vipr-choice input:focus-visible + label { outline: 2px solid var(--vipr-accent); outline-offset: 2px; }
+.vipr-app .vipr-question :is(input[type="text"], textarea) {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--vipr-border);
+  border-radius: 8px;
+  background: var(--vipr-card);
+  color: var(--vipr-ink);
+  font: inherit;
+}
+.vipr-editor-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.vipr-app .vipr-editor-actions .quality_button {
+  margin: 0;
+  padding: 8px 12px;
+  width: auto;
+  border: 1px solid var(--vipr-border);
+  border-radius: 8px;
+  color: var(--vipr-ink);
+  background: var(--vipr-card);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.vipr-app .vipr-editor-actions .confirm-button { border-color: var(--vipr-accent); background: var(--vipr-accent-soft); }
+.vipr-app .vipr-editor-actions .quality_button:disabled { opacity: .45; cursor: default; }
+.vipr-preview .context-container { margin-bottom: 16px; }
+.vipr-preview .context-container .f4 { line-height: 1.7; }
+.vipr-preview .context_button { display: inline-block; padding: 7px 10px; border: 1px solid var(--vipr-border); background: var(--vipr-surface); border-radius: 8px; margin-bottom: 13px; font-size: 12px; }
+.vipr-preview .w-80, .vipr-preview .w-20 { max-width: 100%; }
+.vipr-adjudication { display: flex; gap: 20px; overflow-x: auto; }
+.vipr-adjudication > .container { flex: 1 0 400px; }
+.vipr-loading { display: grid; place-items: center; padding: 90px 20px; color: var(--vipr-muted); }
+.vipr-loading .spinner { position: static; transform: none; width: 40px; height: 40px; border-width: 5px; margin-bottom: 20px; }
+/* Hidden by default: the code editors remain mounted so Monaco retains state. */
+.vipr-drawer-backdrop { position: fixed; z-index: 1998; inset: 0; background: rgba(13,20,41,.5); }
+.vipr-advanced { position: fixed; z-index: 1999; top: 0; right: 0; bottom: 0; width: min(590px, 100vw); padding: 28px; background: var(--vipr-card); box-shadow: -15px 0 55px rgba(0,0,0,.12); transform: translateX(110%); visibility: hidden; transition: transform .23s ease, visibility .23s; overflow-y: auto; color: var(--vipr-ink); }
+.vipr-advanced.is-open { transform: translateX(0); visibility: visible; }
+.vipr-drawer-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.vipr-drawer-heading h2 { font-size: 22px; margin: 7px 0; }
+.vipr-drawer-help { font-size: 13px; line-height: 1.65; color: var(--vipr-muted); margin: 12px 0 22px; }
+.vipr-field-label { display: block; font-weight: 700; font-size: 13px; margin: 18px 0 9px; }
+.vipr-select { width: 100%; padding: 12px; background: var(--vipr-surface); color: var(--vipr-ink); border: 1px solid var(--vipr-border); border-radius: 9px; }
+.vipr-code-editor { height: 250px; width: 100%; border: 1px solid var(--vipr-border); border-radius: 10px; overflow: hidden; }
+.vipr-drawer-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.vipr-drawer-buttons button { border: 1px solid var(--vipr-border); border-radius: 9px; background: var(--vipr-surface); color: var(--vipr-ink); padding: 11px 15px; font-weight: 650; }
+.vipr-drawer-buttons .vipr-primary { color: #fff; background: #5054a9; border-color: #5054a9; }
+/* Viewer routes share the card treatment without changing their data loading. */
+.vipr-viewer { padding: 32px 22px; }
+.vipr-viewer > div > .container, .vipr-viewer > .container { background: var(--vipr-card); border: 1px solid var(--vipr-border); border-radius: 16px; width: min(1400px, 100%) !important; min-width: 0 !important; max-width: none !important; padding: 24px !important; margin: 0 auto !important; }
+.vipr-viewer > div > .container > main, .vipr-viewer > .container > main { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, .9fr); gap: 22px; }
+@media (max-width: 1000px) {
+  .vipr-preview .card-body > main, .vipr-viewer > div > .container > main, .vipr-viewer > .container > main { grid-template-columns: minmax(0, 1fr); }
+  .vipr-preview .annotation-adjacent, .vipr-preview .selection-adjacent { overflow: visible; }
+}
+@media (max-width: 680px) {
+  .vipr-topbar { padding: 0 15px; height: 66px; }
+  .vipr-brand { font-size: 19px; }
+  .vipr-brand small { font-size: 9px; }
+  .vipr-intro { padding: 25px 16px 18px; }
+  .vipr-main { padding: 0 12px 30px; }
+  .vipr-preview { padding: 14px; border-radius: 12px; }
+  .vipr-preview #hit .adjacent { grid-template-columns: minmax(0,1fr); }
+  .vipr-app .vipr-hit-content .grid-child, .vipr-preview .vipr-annotation-panel { padding: 14px; }
+  .vipr-settings-btn span { display: none; }
+  .vipr-advanced { padding: 19px; }
+  .vipr-viewer { padding: 12px; }
+}
