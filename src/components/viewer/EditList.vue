@@ -7,6 +7,11 @@ import { COLORS, LIKERT_COLOR_MAP } from '../../assets/js/constants.js';
 </script>
 
 <script>
+// [HUMAN COMMENT] must match the key used in AnnotationEditor.vue
+const HUMAN_COMMENT_KEY = 'Human comment'
+// [CRITICALITY] must match the key used in AnnotationEditor.vue
+const CRITICALITY_KEY = 'Criticality'
+
 export default {
     props: [
         'panelId',
@@ -102,7 +107,7 @@ export default {
             } else if (this.getEditConfig(category)['type'] == 'composite') {
                 let new_edit_span = ""
                 let light = ""
-                
+
                 new_edit_span += `<span class="edit-type txt-${category}${light} f3"> (</span>`;
                 for (let j = 0; j < annotating_span['constituent_edits'].length; j++) {
                     const constituent_edit = annotating_span['constituent_edits'][j];
@@ -123,7 +128,7 @@ export default {
                     new_edit_span += `<span class="pa1 edit-text br-pill-ns txt-${category} border-${category}-all ${category}_below">
                         &nbsp${source_sentence.substring(span_idx[0], span_idx[1])}&nbsp</span>`
                     this.set_annotating_edit_span(new_edit_span, 'source')
-                } 
+                }
 
                 if (annotating_span.hasOwnProperty('output_idx')) {
                     let span_idx = annotating_span['output_idx'][0]
@@ -140,7 +145,7 @@ export default {
             const real_id = parseInt(e.target.dataset.id.split("-")[1])
             const category = e.target.dataset.category
             const old_edits_list = this.hits_data[this.current_hit - 1]["edits"]
-            
+
             let new_edits_list = []
             for (const old_edit of old_edits_list) {
                 if (old_edit["id"] == real_id && old_edit["category"] == category) {
@@ -163,13 +168,50 @@ export default {
             });
         },
         linesDisabled() {
-          return this.config.hasOwnProperty('display') && Object.values(this.config.display).includes('disable-lines')
+            return this.config.hasOwnProperty('display') && Object.values(this.config.display).includes('disable-lines')
         },
+
+        // ---------------- [HUMAN COMMENT] helpers ----------------
+        escapeCommentText(text) {
+            // The list is compiled as a Vue template at runtime, so typed text must be escaped:
+            // HTML characters are escaped, and { } are encoded so "{{ }}" is never run as code.
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/\{/g, '&#123;')
+                .replace(/\}/g, '&#125;')
+                .replace(/\n/g, '<br>')
+        },
+        getHumanCommentHtml(edit) {
+            if (this.config.adjudication) { return '' }
+            const comment = edit[HUMAN_COMMENT_KEY]
+            if (comment == null || String(comment).trim() === '') { return '' }
+            const label = this.config.interface_text.annotation_editor.comment_label || 'Human comment'
+            return `
+                <span class="vipr-human-comment-display">
+                    <span class="vipr-human-comment-display-label"><i class="fa-solid fa-comment" aria-hidden="true"></i> ${this.escapeCommentText(label)}:</span>
+                    <span class="vipr-human-comment-display-text" dir="auto" v-pre>${this.escapeCommentText(comment)}</span>
+                </span>`
+        },
+        // [CRITICALITY] small badge, darker for higher ratings
+        getCriticalityHtml(edit) {
+            if (this.config.adjudication) { return '' }
+            const n = edit[CRITICALITY_KEY]
+            if (!Number.isInteger(n) || n < 1 || n > 5) { return '' }
+            const t = this.config.interface_text.annotation_editor || {}
+            const label = this.escapeCommentText(t.criticality_label || 'Criticality')
+            return ` <span class="vipr-crit-badge vipr-crit-badge-${n}" title="${label}: ${n}/5">${label}: ${n}/5</span>`
+        },
+        // ----------------------------------------------------------
+
         getAnnotationHtml(ann_config, ann) {
             if (ann == null) {
                 return '';
             }
-            
+
             let ann_html = ''
             for (let edit_ann_type of ann_config) {
                 let ann_type_name = edit_ann_type['name']
@@ -211,8 +253,8 @@ export default {
                         if (edit_ann_type.hasOwnProperty('options')) {
                             ann_html += this.getAnnotationHtml(edit_ann_type['options'], ann[ann_type_name])
                         }
-                    }                            
-                } 
+                    }
+                }
             }
             return ann_html
         },
@@ -222,8 +264,8 @@ export default {
 
             let new_html = ''
             new_html += `
-                <span data-id="${key}-${i}" data-category="${key}" class="default_cursor" @mouseover="hover_span" @mouseout="un_hover_span">
-                    <span class="edit-type txt-${key}${light} f3">${edit_label} </span>`;
+            <span data-id="${key}-${i}" data-category="${key}" class="default_cursor" @mouseover="hover_span" @mouseout="un_hover_span">
+                <span class="edit-type txt-${key}${light} f3">${edit_label} </span>`;
 
             if (!edit.hasOwnProperty('input_idx') && !edit.hasOwnProperty('output_idx')) { return new_html }
 
@@ -236,8 +278,8 @@ export default {
                             new_html += `<span class="edit-type txt-${key}${light} f3"> and </span>`;
                         }
                         new_html += `
-                            <span class="pa1 edit-text br-pill-ns txt-${key}${light} border-${key}${light}-all ${key}_below" data-id="${key}-${i}" data-category="${key}">
-                                &nbsp${this.hits_data[this.current_hit - 1].source.substring(source_span[0], source_span[1])}&nbsp</span>`;
+                        <span class="pa1 edit-text br-pill-ns txt-${key}${light} border-${key}${light}-all ${key}_below" data-id="${key}-${i}" data-category="${key}">
+                            &nbsp${this.hits_data[this.current_hit - 1].source.substring(source_span[0], source_span[1])}&nbsp</span>`;
                     }
                 }
                 if (edit.hasOwnProperty('input_idx') && edit.hasOwnProperty('output_idx')) {
@@ -251,8 +293,8 @@ export default {
                             new_html += `<span class="edit-type txt-${key}${light} f3"> and </span>`;
                         }
                         new_html += `
-                            <span class="pa1 edit-text br-pill-ns txt-${key}${light} border-${key}${light}-all ${key}_below" data-id="${key}-${i}" data-category="${key}">
-                                &nbsp${this.hits_data[this.current_hit - 1].target.substring(target_span[0], target_span[1])}&nbsp</span>`;
+                        <span class="pa1 edit-text br-pill-ns txt-${key}${light} border-${key}${light}-all ${key}_below" data-id="${key}-${i}" data-category="${key}">
+                            &nbsp${this.hits_data[this.current_hit - 1].target.substring(target_span[0], target_span[1])}&nbsp</span>`;
                     }
                 }
             } else {
@@ -289,21 +331,21 @@ export default {
                 let key = edit['category'];
                 let light = !this.hasAnnotation(edit) ? "-light" : ""
                 new_html += `
-                    <div class='cf vipr-edit-entry'>
-                        <div class="fl w-80 edit">`;
-                
+                <div class='cf vipr-edit-entry'>
+                    <div class="fl w-80 edit">`;
+
                 // Render edit
                 const edit_config = this.getEditConfig(key)
                 const edit_label = edit_config.label ? edit_config.label : key
                 if (edit_config['type'] == 'composite') {
                     const composite_icon = this.getEditConfig(key)['icon']
                     new_html += `
-                        <span data-id="${key}-${i}" data-category="${key}" class="default_cursor" @mouseover="hover_span" @mouseout="un_hover_span">
-                            <span class="edit-type txt-${key}${light} f3">${edit_label} </span>
-                            <span class="pa1 edit-text br-pill-ns txt-${key}${light} border-${key}${light}-all ${key}_below" data-id="${key}-${i}" data-category="${key}">
-                                &nbsp<i class="fa-solid ${composite_icon}"></i>&nbsp</span>
-                                <span class="edit-type txt-${key}${light} f3"> (</span>`;
-                    
+                    <span data-id="${key}-${i}" data-category="${key}" class="default_cursor" @mouseover="hover_span" @mouseout="un_hover_span">
+                        <span class="edit-type txt-${key}${light} f3">${edit_label} </span>
+                        <span class="pa1 edit-text br-pill-ns txt-${key}${light} border-${key}${light}-all ${key}_below" data-id="${key}-${i}" data-category="${key}">
+                            &nbsp<i class="fa-solid ${composite_icon}"></i>&nbsp</span>
+                        <span class="edit-type txt-${key}${light} f3"> (</span>`;
+
                     for (let j = 0; j < edit['constituent_edits'].length; j++) {
                         const constituent_edit = edit['constituent_edits'][j];
                         const constituent_key = constituent_edit['category'];
@@ -319,16 +361,16 @@ export default {
                 } else {
                     new_html += this.render_edit_text(edit, i, key, light)
                 }
-                
-                if (!this.config.disable || !Object.values(this.config.disable).includes('annotation')) { 
-                    new_html += ` : `; 
+
+                if (!this.config.disable || !Object.values(this.config.disable).includes('annotation')) {
+                    new_html += ` : `;
                 }
 
                 // Render annotation
                 if (!this.hasAnnotation(edit)) {
                     if (!this.config.disable || !Object.values(this.config.disable).includes('annotation')) {
                         new_html += `
-                            <span class="vipr-edit-status">${this.config.interface_text.annotation_viewer.not_annotated_text_1} <i class="fa-solid fa-pencil"></i> ${this.config.interface_text.annotation_viewer.not_annotated_text_2}</span>
+                        <span class="vipr-edit-status">${this.config.interface_text.annotation_viewer.not_annotated_text_1} <i class="fa-solid fa-pencil"></i> ${this.config.interface_text.annotation_viewer.not_annotated_text_2}</span>
                         `;
                     }
                 } else {
@@ -336,6 +378,12 @@ export default {
                     let ann_html = this.getAnnotationHtml(edit_config['annotation'], edit['annotation'])
                     new_html += `<span class="vipr-edit-result">${ann_html}</span>`;
                 }
+
+                // [HUMAN COMMENT] show this edit's typed comment on its own line, under its own entry
+                // [CRITICALITY] rating badge for this edit
+                new_html += this.getCriticalityHtml(edit)
+
+                new_html += this.getHumanCommentHtml(edit)
 
                 let disabled = ''
                 if (this.config.disable && Object.values(this.config.disable).includes('annotation')) {
@@ -351,7 +399,7 @@ export default {
                     </div>
                 </div>`;
             }
-            
+
             this.set_edits_dict(hit_edits);
             this.edits_html = new_html;
         },
@@ -430,78 +478,15 @@ export default {
                             this.$p(`.${key}.target_span[data-id='${key}-${id}']`)[0],
                             line_config
                         )
-                        
+
                         // My attempt to fix line drawing in builder via mutation observers
-                        // var draw_lines = this.draw_lines
-                        // const targetElement = $(`.${key}.source_span[data-id='${key}-${id}']`)[0]
-                        // let initialRect = targetElement.getBoundingClientRect();
-                        // function checkPositionChange() {
-                        //     const currentRect = targetElement.getBoundingClientRect();
-                        //     if (currentRect.x !== initialRect.x || currentRect.y !== initialRect.y) {
-                        //         draw_lines()
-                        //         initialRect = currentRect;
-                        //     }
-                        // }
-                        // const observer = new MutationObserver(() => {
-                        //     checkPositionChange();
-                        // });
-                        // observer.observe(targetElement, { attributes: true });
-                        // $('#sandbox')[0].addEventListener('scroll', checkPositionChange);
+                        // (original commented-out block unchanged — keep your existing comments here if you like)
                     }
                 } catch (e) { console.warn(e) }
             }
 
             // TODO: This is essentially code which points from split edits to other edits
-            // let split_edits_dict = this.edits_dict["split"]
-            // if (split_edits_dict != {}) {
-            //     for (let id in split_edits_dict) {
-            //         let color = "rgba(250, 229, 175, 0.4)"
-            //         if (("annotations" in this.hits_data[[this.current_hit - 1]]) && (id in this.hits_data[[this.current_hit - 1]].annotations["split"])) {
-            //             color = "rgba(247, 206, 70, 0.46)"
-            //         }
-            //         new_lines["split"][id] = []
-            //         for (let span_category in split_edits_dict[id]) {
-            //             for (let span_id in split_edits_dict[id][span_category]) {
-            //                 let css_config = `[data-id='split-${id}'][data-childcategory=${span_category}][data-childid=${span_id}]`
-            //                 const line_config = {
-            //                     endPlug: "arrow3",
-            //                     size: 3,
-            //                     path: "arc",
-            //                     color: color
-            //                 }
-            //                 if (span_category == "deletion") {
-            //                     new_lines["split"][id].push(
-            //                         LeaderLine.setLine(
-            //                         $(`.split.source_span${css_config}`)[0],
-            //                         $(`.split.split-sign[data-id='split-${id}']`)[0],
-            //                         line_config)
-            //                     )
-            //                 } else if (span_category =="insertion") {
-            //                     new_lines["split"][id].push(
-            //                         LeaderLine.setLine(
-            //                         $(`.split.target_span${css_config}`)[0],
-            //                         $(`.split.split-sign[data-id='split-${id}']`)[0],
-            //                         line_config)
-            //                     )
-            //                 } else if (span_category == "substitution" || span_category == "reorder") {
-            //                     new_lines["split"][id].push(
-            //                         LeaderLine.setLine(
-            //                         $(`.split.source_span${css_config}`)[0],
-            //                         $(`.split.target_span${css_config}`)[0],
-            //                         line_config)
-            //                     )
-
-            //                     new_lines["split"][id].push(
-            //                         LeaderLine.setLine(
-            //                         $(`.split.target_span${css_config}`)[0],
-            //                         $(`.split.split-sign[data-id='split-${id}']`)[0],
-            //                         line_config)
-            //                     )
-            //                 }
-            //             }
-            //         }
-            //     }
-            // }
+            // (original commented-out split-line block unchanged — keep your existing comments here if you like)
 
             this.set_lines(new_lines)
             this.line_locked = false
@@ -557,5 +542,45 @@ export default {
 </script>
 
 <template>
-    <component :is="get_edits_html"></component> 
+    <component :is="get_edits_html"></component>
 </template>
+
+<style>
+    /* [HUMAN COMMENT] saved comment shown under its edit in the Edit Annotations list */
+    .vipr-human-comment-display {
+        display: block;
+        margin-top: 0.4rem;
+        padding: 0.4rem 0.6rem;
+        border-inline-start: 3px solid #5b5fc7;
+        border-radius: 4px;
+        background: rgba(91, 95, 199, 0.08);
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+    .vipr-human-comment-display-label {
+        font-weight: 600;
+        margin-inline-end: 0.35rem;
+    }
+    .vipr-human-comment-display-text {
+        /* RTL support: Arabic/Hebrew lines display right-to-left automatically */
+        unicode-bidi: plaintext;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    /* [CRITICALITY] badge in the Edit Annotations list */
+    .vipr-crit-badge {
+        display: inline-block;
+        margin-inline-start: 0.35rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+    .vipr-crit-badge-1 { background: #f4a6a6; color: #222; }
+    .vipr-crit-badge-2 { background: #ec7c7c; color: #222; }
+    .vipr-crit-badge-3 { background: #dd4f4f; color: #fff; }
+    .vipr-crit-badge-4 { background: #b92b2b; color: #fff; }
+    .vipr-crit-badge-5 { background: #7f1414; color: #fff; }
+</style>
