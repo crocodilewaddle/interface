@@ -1,0 +1,28 @@
+# Example: how to switch the typed "Human comment" box on per category.
+# Copy the two marked lines into any category under `edits:` in your template.
+template_name: human_comment_example
+template_label: Human Comment Example
+# Optional: force comment direction for the whole template ('rtl' or 'ltr').
+# Leave it out to use 'auto' (direction detected from what the user types).
+# comment_direction: rtl
+edits:
+  - name: deletion
+    label: "Deletion"
+    color: red
+    icon: fa-delete-left
+    enable_input: true
+    enable_comment: true        # <- shows the text box for this category
+  - name: insertion
+    label: "Insertion"
+    color: green
+    icon: fa-circle-plus
+    enable_output: true
+    enable_comment: true
+    comment_required: true      # <- optional: Save is blocked until text is typed
+  - name: substitution
+    label: "Substitution"
+    color: blue
+    icon: fa-sort
+    enable_input: true
+    enable_output: true
+    # no enable_comment -> no text box, behaves exactly as before

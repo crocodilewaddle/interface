@@ -36,6 +36,14 @@ annotation_editor:
   annotating_edit_header: "Annotating an Edit"
   composite_seletion_instructions: "Click the edits that associated with "
   composite_span_unification: "with"
+  comment_label: "Human comment"
+  comment_toggle_label: "Add a comment"
+  criticality_toggle_label: "Rate how critical this change is"
+  criticality_label: "Criticality"
+  criticality_min_label: "Minor impact"
+  criticality_max_label: "Critical (changes meaning)"
+  comment_placeholder: "Type your comment (optional)..."
+  comment_placeholder_required: "Type your comment (required)..."
 adjudication:
   highlight_label: "Your Annotations"
 annotation_viewer:
